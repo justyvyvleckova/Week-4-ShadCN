@@ -40,16 +40,16 @@ const RECENT_TRANSACTIONS = [
 
 export default function Home() {
   return (
-    <div className="flex flex-1 flex-col gap-8 p-6">
+    <div className="mx-auto flex w-full max-w-[976px] flex-1 flex-col gap-8 p-6">
       {/* Total balance + actions */}
       <section className="space-y-4">
         <h2 className="text-sm font-medium text-muted-foreground">Total balance</h2>
         <p className="text-3xl font-bold tracking-tight">1.00 EUR</p>
         <div className="flex flex-wrap gap-2">
-          <Button size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90">
+          <Button size="sm">
             Send
           </Button>
-          <Button size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90">
+          <Button size="sm">
             Add money
           </Button>
           <DropdownMenu>
@@ -70,7 +70,7 @@ export default function Home() {
       {/* Currency account cards */}
       <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {CURRENCY_ACCOUNTS.map((account) => (
-          <Card key={account.code} className="bg-muted/50">
+          <Card key={account.code} className="bg-card">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <span className="text-lg" aria-hidden>{account.flag}</span>
               <CardTitle className="text-base font-medium">{account.label}</CardTitle>
@@ -94,11 +94,11 @@ export default function Home() {
             See all
           </Link>
         </div>
-        <ul className="divide-y divide-border rounded-lg border bg-card">
+        <ul className="divide-y divide-border rounded-lg bg-card">
           {RECENT_TRANSACTIONS.map((tx) => (
             <li key={tx.id} className="flex items-center gap-4 px-4 py-3">
-              <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-muted">
-                <tx.icon className="size-5 text-muted-foreground" />
+              <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-secondary">
+                <tx.icon className="size-5 text-secondary-foreground" />
               </div>
               <div className="min-w-0 flex-1">
                 <p className="font-medium">{tx.name}</p>
